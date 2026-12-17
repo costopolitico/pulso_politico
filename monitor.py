@@ -10,14 +10,7 @@ from collections import Counter
 from datetime import datetime, timezone, timedelta
 from html.parser import HTMLParser
 
-
-# ==========================================
-# PULSO POLITICO - COSTO POLITICO
-# Monitoreo de agenda politica fueguina
-# ==========================================
-
 ARGENTINA_TZ = timezone(timedelta(hours=-3))
-
 OUTPUT_FILE = "words.json"
 
 SEARCHES = [
@@ -30,51 +23,100 @@ SEARCHES = [
     "Vuoto Ushuaia",
     "Legislatura Tierra del Fuego",
     "industria fueguina política",
+    "conflictos sociales Tierra del Fuego",
+    "economía Tierra del Fuego",
     "municipios Tierra del Fuego"
 ]
 
-STOPWORDS = set("""
-a al algo algunas algunos ante antes como con contra cual cuando
-de del desde donde durante e el ella ellas ellos en entre era
-es esa esas ese eso esos esta estaba están estas este esto estos
-fue ha hacia hasta hay la las le les lo los más me mi mis
-mientras muy ni no nos o otra otras otro otros para pero por
-porque que quien se sea según sin sobre son su sus también te
-tiene tienen todo todos tras tu tus un una unas uno unos y ya
-""".split())
+# Categorías editoriales:
+# destacado: conflictos y asuntos centrales de agenda.
+# conversacion: temas de debate público.
+# otros: protagonistas y actores políticos.
+# contexto: instituciones y referencias territoriales.
 
-# Expresiones politicas y nombres propios relevantes.
-# Se cuentan cuando aparecen en las publicaciones.
+TERMS = {
+    "destacado": [
+        "reforma constitucional",
+        "crisis industrial",
+        "industria fueguina",
+        "régimen de promoción industrial",
+        "subsidios al gas",
+        "zona fría",
+        "crisis económica",
+        "conflicto docente",
+        "reforma laboral",
+        "soberanía energética",
+        "terra ignis",
+        "obra pública",
+        "deuda provincial",
+        "salarios estatales",
+        "desempleo",
+        "desocupación",
+        "ajuste económico",
+        "emergencia económica"
+    ],
+    "conversacion": [
+        "gobierno provincial",
+        "gestión provincial",
+        "gobierno municipal",
+        "gestión municipal",
+        "política fueguina",
+        "elecciones 2027",
+        "calendario electoral",
+        "concejo deliberante",
+        "paritarias estatales",
+        "conflicto estatal",
+        "servicios públicos",
+        "energía eléctrica",
+        "educación pública",
+        "sistema de salud",
+        "transporte público",
+        "vivienda social",
+        "coparticipación municipal",
+        "recaudación provincial",
+        "reforma política"
+    ],
+    "otros": [
+        "Gustavo Melella",
+        "Walter Vuoto",
+        "Jorge Lechman",
+        "Gabriela Castillo",
+        "Agustín Tita",
+        "Federico Greve",
+        "Daniel Harrington",
+        "Fabiana Ríos",
+        "Rosana Bertone",
+        "Javier Milei",
+        "Horacio Catena",
+        "Oscar Martínez",
+        "Matías Rodríguez",
+        "Miguel Rodríguez",
+        "Fuerza Patria",
+        "La Libertad Avanza",
+        "Unión por la Patria",
+        "Somos Fueguinos"
+    ],
+    "contexto": [
+        "Tierra del Fuego",
+        "Río Grande",
+        "Ushuaia",
+        "Tolhuin",
+        "Legislatura provincial",
+        "Legislatura fueguina",
+        "Casa de Gobierno",
+        "Gobierno de Tierra del Fuego",
+        "Municipalidad de Ushuaia",
+        "Municipalidad de Río Grande",
+        "Municipalidad de Tolhuin",
+        "Parque Industrial",
+        "puerto de Ushuaia",
+        "Antártida Argentina",
+        "Malvinas"
+    ]
+}
 
-PHRASES = [
-    "Gustavo Melella",
-    "Walter Vuoto",
-    "Jorge Lechman",
-    "Gabriela Castillo",
-    "Agustín Tita",
-    "Federico Greve",
-    "Daniel Harrington",
-    "Fabiana Ríos",
-    "Rosana Bertone",
-    "Javier Milei",
-    "Río Grande",
-    "Tierra del Fuego",
-    "Ushuaia",
-    "Tolhuin",
-    "Legislatura provincial",
-    "reforma constitucional",
-    "industria fueguina",
-    "obra pública",
-    "crisis económica",
-    "empleo público",
-    "energía eléctrica",
-    "régimen industrial",
-    "gobierno provincial",
-    "concejo deliberante"
-]
 
-
-class HTMLTextParser(HTMLParser):
+class TextParser(HTMLParser):
     def __init__(self):
         super().__init__()
         self.parts = []
@@ -88,7 +130,7 @@ class HTMLTextParser(HTMLParser):
 
 def clean_text(value):
     value = html.unescape(value or "")
-    parser = HTMLTextParser()
+    parser = TextParser()
 
     try:
         parser.feed(value)
@@ -100,7 +142,13 @@ def clean_text(value):
 
 
 def normalize(value):
-    return value.casefold()
+    return re.sub(r"\s+", " ", value.casefold()).strip()
+
+
+def count_phrase(text, phrase):
+    phrase = normalize(phrase)
+    pattern = r"(?<!\w)" + re.escape(phrase) + r"(?!\w)"
+    return len(re.findall(pattern, text))
 
 
 def fetch_feed(query):
@@ -129,12 +177,9 @@ def collect_articles():
 
     for query in SEARCHES:
         try:
-            content = fetch_feed(query)
-            root = ET.fromstring(content)
+            root = ET.fromstring(fetch_feed(query))
 
-            items = root.findall(".//item")
-
-            for item in items:
+            for item in root.findall(".//item"):
                 title = clean_text(
                     item.findtext("title", default="")
                 )
@@ -148,8 +193,6 @@ def collect_articles():
                 if not title:
                     continue
 
-                # Evita duplicar publicaciones encontradas
-                # mediante diferentes búsquedas.
                 key = link or normalize(title)
 
                 articles[key] = {
@@ -158,11 +201,10 @@ def collect_articles():
                 }
 
             successful_feeds += 1
-
             print("Consulta completada:", query)
 
         except Exception as error:
-            print("No se pudo consultar:", query, error)
+            print("Error en consulta:", query, error)
 
     print("Consultas exitosas:", successful_feeds)
     print("Publicaciones recopiladas:", len(articles))
@@ -174,102 +216,64 @@ def analyze_articles(articles):
     frequencies = Counter()
 
     for article in articles:
-        title = article["title"]
-        description = article["description"]
+        title = normalize(article["title"])
+        description = normalize(article["description"])
 
-        # Los títulos tienen mayor peso que las descripciones.
-        title_text = normalize(title)
-        description_text = normalize(description)
+        for category, terms in TERMS.items():
+            for term in terms:
+                title_hits = count_phrase(title, term)
+                description_hits = count_phrase(description, term)
 
-        for phrase in PHRASES:
-            phrase_normalized = normalize(phrase)
+                # Los títulos tienen mayor ponderación.
+                score = (title_hits * 3) + description_hits
 
-            if phrase_normalized in title_text:
-                frequencies[phrase.upper()] += 3
-
-            if phrase_normalized in description_text:
-                frequencies[phrase.upper()] += 1
-
-        # Análisis de palabras individuales.
-        title_words = re.findall(
-            r"[a-záéíóúüñ]{4,}",
-            title_text
-        )
-
-        description_words = re.findall(
-            r"[a-záéíóúüñ]{4,}",
-            description_text
-        )
-
-        for word in title_words:
-            if word not in STOPWORDS:
-                frequencies[word.upper()] += 3
-
-        for word in description_words:
-            if word not in STOPWORDS:
-                frequencies[word.upper()] += 1
+                if score:
+                    frequencies[(term, category)] += score
 
     return frequencies
 
 
 def build_word_cloud(frequencies):
-    # Se excluyen términos demasiado genéricos.
-    excluded = {
-        "ARGENTINA",
-        "NACIONAL",
-        "PROVINCIAL",
-        "PROVINCIALES",
-        "INFORMACIÓN",
-        "NOTICIAS",
-        "POLÍTICA",
-        "POLITICA",
-        "GOBIERNO",
-        "GOBIERNOS"
-    }
+    selected = []
 
-    filtered = [
-        (word, count)
-        for word, count in frequencies.items()
-        if word not in excluded and count >= 2
-    ]
+    for (term, category), count in frequencies.items():
+        if count < 2:
+            continue
 
-    filtered.sort(
-        key=lambda item: (-item[1], item[0])
+        selected.append({
+            "term": term,
+            "category": category,
+            "count": count
+        })
+
+    selected.sort(
+        key=lambda item: (-item["count"], item["term"])
     )
 
-    # Máximo de 24 términos.
-    selected = filtered[:24]
+    selected = selected[:24]
 
     if not selected:
         return []
 
-    maximum = selected[0][1]
-    minimum = selected[-1][1]
+    maximum = selected[0]["count"]
+    minimum = selected[-1]["count"]
 
     words = []
 
-    for index, (word, count) in enumerate(selected):
-
+    for item in selected:
         if maximum == minimum:
             weight = 100
         else:
             weight = int(
-                15 + 85 * (count - minimum) / (maximum - minimum)
+                15 + 85 * (
+                    item["count"] - minimum
+                ) / (maximum - minimum)
             )
 
-        if index < 3:
-            category = "destacado"
-        elif index < 8:
-            category = "conversacion"
-        elif index < 16:
-            category = "otros"
-        else:
-            category = "contexto"
-
         words.append({
-            "text": word,
+            "text": item["term"].upper(),
             "weight": weight,
-            "category": category
+            "category": item["category"]
         })
 
     return words
@@ -278,7 +282,7 @@ def build_word_cloud(frequencies):
 def main():
     now = datetime.now(ARGENTINA_TZ)
 
-    print("Iniciando monitoreo de agenda politica...")
+    print("PULSO POLÍTICO")
     print("Fecha:", now.strftime("%d/%m/%Y %H:%M"))
 
     articles = collect_articles()
@@ -294,7 +298,8 @@ def main():
 
     if not words:
         raise RuntimeError(
-            "No se obtuvieron suficientes menciones. "
+            "No se encontraron suficientes menciones "
+            "de los temas configurados. "
             "Se conserva el archivo anterior."
         )
 
@@ -304,11 +309,7 @@ def main():
         "words": words
     }
 
-    with open(
-        OUTPUT_FILE,
-        "w",
-        encoding="utf-8"
-    ) as file:
+    with open(OUTPUT_FILE, "w", encoding="utf-8") as file:
         json.dump(
             result,
             file,
@@ -316,8 +317,8 @@ def main():
             indent=2
         )
 
-    print("Nube de palabras generada correctamente.")
-    print("Terminos publicados:", len(words))
+    print("Nube generada correctamente.")
+    print("Términos encontrados:", len(words))
 
 
 if __name__ == "__main__":
