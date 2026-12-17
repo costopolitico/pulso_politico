@@ -1,111 +1,86 @@
 {
-  "updatedAt": "17/12/2026 - 16:17",
-  "articlesAnalyzed": 959,
+  "updatedAt": "17/12/2026 - 16:21",
+  "articlesAnalyzed": 646,
   "words": [
     {
-      "text": "TIERRA DEL FUEGO",
+      "text": "MELELLA",
       "weight": 100,
-      "category": "contexto"
+      "category": "otros"
     },
     {
-      "text": "USHUAIA",
-      "weight": 66,
-      "category": "contexto"
+      "text": "GUSTAVO MELELLA",
+      "weight": 44,
+      "category": "otros"
     },
     {
-      "text": "RÍO GRANDE",
-      "weight": 37,
-      "category": "contexto"
+      "text": "VUOTO",
+      "weight": 41,
+      "category": "otros"
     },
     {
-      "text": "PUERTO DE USHUAIA",
-      "weight": 26,
-      "category": "contexto"
+      "text": "REFORMA CONSTITUCIONAL",
+      "weight": 41,
+      "category": "destacado"
+    },
+    {
+      "text": "INDUSTRIA FUEGUINA",
+      "weight": 38,
+      "category": "destacado"
     },
     {
       "text": "MALVINAS",
-      "weight": 25,
+      "weight": 34,
       "category": "contexto"
     },
     {
       "text": "GOBIERNO DE TIERRA DEL FUEGO",
-      "weight": 22,
+      "weight": 33,
       "category": "contexto"
     },
     {
-      "text": "GUSTAVO MELELLA",
-      "weight": 19,
-      "category": "otros"
-    },
-    {
-      "text": "INDUSTRIA FUEGUINA",
-      "weight": 19,
-      "category": "destacado"
+      "text": "PUERTO DE USHUAIA",
+      "weight": 32,
+      "category": "contexto"
     },
     {
       "text": "WALTER VUOTO",
-      "weight": 17,
+      "weight": 25,
       "category": "otros"
     },
     {
-      "text": "ELECCIONES 2027",
-      "weight": 17,
-      "category": "conversacion"
-    },
-    {
-      "text": "TOLHUIN",
-      "weight": 17,
+      "text": "LEGISLATURA FUEGUINA",
+      "weight": 19,
       "category": "contexto"
     },
     {
-      "text": "REFORMA CONSTITUCIONAL",
-      "weight": 16,
+      "text": "CRISIS INDUSTRIAL",
+      "weight": 18,
       "category": "destacado"
     },
     {
       "text": "LEGISLATURA PROVINCIAL",
+      "weight": 17,
+      "category": "contexto"
+    },
+    {
+      "text": "GOBIERNO PROVINCIAL",
+      "weight": 17,
+      "category": "conversacion"
+    },
+    {
+      "text": "CASA DE GOBIERNO",
       "weight": 16,
       "category": "contexto"
     },
     {
       "text": "FUERZA PATRIA",
-      "weight": 15,
+      "weight": 16,
       "category": "otros"
-    },
-    {
-      "text": "CRISIS INDUSTRIAL",
-      "weight": 15,
-      "category": "destacado"
-    },
-    {
-      "text": "GOBIERNO PROVINCIAL",
-      "weight": 15,
-      "category": "conversacion"
     },
     {
       "text": "LA LIBERTAD AVANZA",
-      "weight": 15,
+      "weight": 16,
       "category": "otros"
-    },
-    {
-      "text": "MUNICIPALIDAD DE USHUAIA",
-      "weight": 15,
-      "category": "contexto"
-    },
-    {
-      "text": "MIGUEL RODRÍGUEZ",
-      "weight": 15,
-      "category": "otros"
-    },
-    {
-      "text": "OBRA PÚBLICA",
-      "weight": 15,
-      "category": "destacado"
-    },
-    {
-      "text": "ZONA FRÍA",
-      "weight": 15,
-      "category": "destacado"
     },
     {
       "text": "JAVIER MILEI",
@@ -113,14 +88,39 @@
       "category": "otros"
     },
     {
-      "text": "LEGISLATURA FUEGUINA",
+      "text": "MIGUEL RODRÍGUEZ",
       "weight": 15,
-      "category": "contexto"
+      "category": "otros"
+    },
+    {
+      "text": "SOMOS FUEGUINOS",
+      "weight": 15,
+      "category": "otros"
     },
     {
       "text": "CONFLICTO DOCENTE",
       "weight": 15,
       "category": "destacado"
+    },
+    {
+      "text": "DEUDA PROVINCIAL",
+      "weight": 15,
+      "category": "destacado"
+    },
+    {
+      "text": "OBRA PÚBLICA",
+      "weight": 15,
+      "category": "destacado"
+    },
+    {
+      "text": "TERRA IGNIS",
+      "weight": 15,
+      "category": "destacado"
+    },
+    {
+      "text": "AGUSTÍN TITA",
+      "weight": 15,
+      "category": "otros"
     }
   ]
 }
