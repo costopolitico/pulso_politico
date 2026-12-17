@@ -17,22 +17,19 @@ SEARCHES = [
     "Tierra del Fuego política",
     "Tierra del Fuego gobierno",
     "Tierra del Fuego elecciones",
-    "Ushuaia política",
-    "Río Grande política",
-    "Melella Tierra del Fuego",
-    "Vuoto Ushuaia",
-    "Legislatura Tierra del Fuego",
-    "industria fueguina política",
+    "Ushuaia política municipal",
+    "Río Grande política municipal",
+    "Gustavo Melella gestión",
+    "Walter Vuoto gestión",
+    "Legislatura fueguina política",
+    "industria fueguina empleo",
+    "economía provincial Tierra del Fuego",
     "conflictos sociales Tierra del Fuego",
-    "economía Tierra del Fuego",
-    "municipios Tierra del Fuego"
+    "reforma constitucional Tierra del Fuego"
 ]
 
-# Categorías editoriales:
-# destacado: conflictos y asuntos centrales de agenda.
-# conversacion: temas de debate público.
-# otros: protagonistas y actores políticos.
-# contexto: instituciones y referencias territoriales.
+# Solo se contabilizan asuntos y protagonistas políticos.
+# Se excluyen nombres de ciudades y referencias geográficas generales.
 
 TERMS = {
     "destacado": [
@@ -53,19 +50,19 @@ TERMS = {
         "desempleo",
         "desocupación",
         "ajuste económico",
-        "emergencia económica"
+        "emergencia económica",
+        "conflicto estatal",
+        "crisis habitacional"
     ],
     "conversacion": [
         "gobierno provincial",
         "gestión provincial",
         "gobierno municipal",
         "gestión municipal",
-        "política fueguina",
         "elecciones 2027",
         "calendario electoral",
         "concejo deliberante",
         "paritarias estatales",
-        "conflicto estatal",
         "servicios públicos",
         "energía eléctrica",
         "educación pública",
@@ -74,11 +71,16 @@ TERMS = {
         "vivienda social",
         "coparticipación municipal",
         "recaudación provincial",
-        "reforma política"
+        "reforma política",
+        "presupuesto provincial",
+        "cuentas públicas",
+        "política salarial"
     ],
     "otros": [
         "Gustavo Melella",
+        "Melella",
         "Walter Vuoto",
+        "Vuoto",
         "Jorge Lechman",
         "Gabriela Castillo",
         "Agustín Tita",
@@ -97,17 +99,10 @@ TERMS = {
         "Somos Fueguinos"
     ],
     "contexto": [
-        "Tierra del Fuego",
-        "Río Grande",
-        "Ushuaia",
-        "Tolhuin",
         "Legislatura provincial",
         "Legislatura fueguina",
         "Casa de Gobierno",
         "Gobierno de Tierra del Fuego",
-        "Municipalidad de Ushuaia",
-        "Municipalidad de Río Grande",
-        "Municipalidad de Tolhuin",
         "Parque Industrial",
         "puerto de Ushuaia",
         "Antártida Argentina",
@@ -193,12 +188,15 @@ def collect_articles():
                 if not title:
                     continue
 
-                key = link or normalize(title)
+                # Evita contar varias veces el mismo titular.
+                key = normalize(title)
 
-                articles[key] = {
-                    "title": title,
-                    "description": description
-                }
+                if key not in articles:
+                    articles[key] = {
+                        "title": title,
+                        "description": description,
+                        "link": link
+                    }
 
             successful_feeds += 1
             print("Consulta completada:", query)
@@ -224,8 +222,11 @@ def analyze_articles(articles):
                 title_hits = count_phrase(title, term)
                 description_hits = count_phrase(description, term)
 
-                # Los títulos tienen mayor ponderación.
-                score = (title_hits * 3) + description_hits
+                # Se limita la contribución de cada publicación
+                # para que una repetición no infle artificialmente
+                # la frecuencia de un término.
+                score = min(title_hits, 1) * 4
+                score += min(description_hits, 2)
 
                 if score:
                     frequencies[(term, category)] += score
@@ -299,7 +300,7 @@ def main():
     if not words:
         raise RuntimeError(
             "No se encontraron suficientes menciones "
-            "de los temas configurados. "
+            "de los temas políticos configurados. "
             "Se conserva el archivo anterior."
         )
 
@@ -323,3 +324,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
