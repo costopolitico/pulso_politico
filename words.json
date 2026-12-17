@@ -1,0 +1,126 @@
+{
+  "updatedAt": "17/12/2026 - 16:10",
+  "articlesAnalyzed": 729,
+  "words": [
+    {
+      "text": "USHUAIA",
+      "weight": 100,
+      "category": "destacado"
+    },
+    {
+      "text": "FUEGO",
+      "weight": 93,
+      "category": "destacado"
+    },
+    {
+      "text": "TIERRA",
+      "weight": 91,
+      "category": "destacado"
+    },
+    {
+      "text": "TIERRA DEL FUEGO",
+      "weight": 89,
+      "category": "conversacion"
+    },
+    {
+      "text": "MELELLA",
+      "weight": 46,
+      "category": "conversacion"
+    },
+    {
+      "text": "GRANDE",
+      "weight": 40,
+      "category": "conversacion"
+    },
+    {
+      "text": "PROVINCIA",
+      "weight": 32,
+      "category": "conversacion"
+    },
+    {
+      "text": "RÍO GRANDE",
+      "weight": 32,
+      "category": "conversacion"
+    },
+    {
+      "text": "LEGISLATURA",
+      "weight": 28,
+      "category": "otros"
+    },
+    {
+      "text": "RADIOUNIVERSIDAD",
+      "weight": 23,
+      "category": "otros"
+    },
+    {
+      "text": "LETRA",
+      "weight": 22,
+      "category": "otros"
+    },
+    {
+      "text": "PUERTO",
+      "weight": 22,
+      "category": "otros"
+    },
+    {
+      "text": "MILEI",
+      "weight": 19,
+      "category": "otros"
+    },
+    {
+      "text": "FUEGUINA",
+      "weight": 19,
+      "category": "otros"
+    },
+    {
+      "text": "ELECCIONES",
+      "weight": 19,
+      "category": "otros"
+    },
+    {
+      "text": "MALVINAS",
+      "weight": 18,
+      "category": "otros"
+    },
+    {
+      "text": "BASE",
+      "weight": 17,
+      "category": "contexto"
+    },
+    {
+      "text": "GOBERNADOR",
+      "weight": 17,
+      "category": "contexto"
+    },
+    {
+      "text": "INFOFUEGUINA",
+      "weight": 17,
+      "category": "contexto"
+    },
+    {
+      "text": "MARTÍN",
+      "weight": 16,
+      "category": "contexto"
+    },
+    {
+      "text": "NAVAL",
+      "weight": 16,
+      "category": "contexto"
+    },
+    {
+      "text": "PROYECTO",
+      "weight": 16,
+      "category": "contexto"
+    },
+    {
+      "text": "FUEGUINO",
+      "weight": 15,
+      "category": "contexto"
+    },
+    {
+      "text": "INDUSTRIA",
+      "weight": 15,
+      "category": "contexto"
+    }
+  ]
+}
