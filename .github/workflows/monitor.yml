@@ -1,0 +1,38 @@
+
+name: Actualizar Pulso Politico
+
+on:
+  schedule:
+    - cron: "59 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Ejecutar monitoreo
+        run: python monitor.py
+
+      - name: Publicar nueva nube de palabras
+        run: |
+          git config user.name "Pulso Politico"
+          git config user.email "pulso-politico@users.noreply.github.com"
+          git add words.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Actualizar nube de palabras"
+            git push
+          else
+            echo "No hay cambios para publicar"
+          fi
