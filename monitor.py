@@ -76,23 +76,20 @@ TERMS = {
         "cuentas públicas",
         "política salarial"
     ],
-    "otros": [
-        "Gustavo Melella",
+        "otros": [
         "Melella",
-        "Walter Vuoto",
         "Vuoto",
-        "Jorge Lechman",
-        "Gabriela Castillo",
-        "Agustín Tita",
-        "Federico Greve",
-        "Daniel Harrington",
-        "Fabiana Ríos",
-        "Rosana Bertone",
-        "Javier Milei",
-        "Horacio Catena",
-        "Oscar Martínez",
-        "Matías Rodríguez",
-        "Miguel Rodríguez",
+        "Lechman",
+        "Castillo",
+        "Tita",
+        "Greve",
+        "Harrington",
+        "Ríos",
+        "Bertone",
+        "Milei",
+        "Catena",
+        "Martínez",
+        "Rodríguez",
         "Fuerza Patria",
         "La Libertad Avanza",
         "Unión por la Patria",
@@ -251,7 +248,7 @@ def build_word_cloud(frequencies):
         key=lambda item: (-item["count"], item["term"])
     )
 
-    selected = selected[:24]
+    selected = selected[:14]
 
     if not selected:
         return []
