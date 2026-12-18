@@ -1,6 +1,6 @@
 {
-  "updatedAt": "17/12/2026 - 16:35",
-  "articlesAnalyzed": 856,
+  "updatedAt": "18/12/2026 - 00:30",
+  "articlesAnalyzed": 866,
   "words": [
     {
       "text": "MELELLA",
@@ -14,27 +14,27 @@
     },
     {
       "text": "REFORMA CONSTITUCIONAL",
-      "weight": 37,
+      "weight": 36,
+      "category": "destacado"
+    },
+    {
+      "text": "INDUSTRIA FUEGUINA",
+      "weight": 33,
       "category": "destacado"
     },
     {
       "text": "GOBIERNO DE TIERRA DEL FUEGO",
-      "weight": 35,
+      "weight": 32,
       "category": "contexto"
     },
     {
       "text": "MILEI",
-      "weight": 35,
+      "weight": 32,
       "category": "otros"
     },
     {
-      "text": "INDUSTRIA FUEGUINA",
-      "weight": 34,
-      "category": "destacado"
-    },
-    {
       "text": "MALVINAS",
-      "weight": 31,
+      "weight": 30,
       "category": "contexto"
     },
     {
@@ -44,7 +44,7 @@
     },
     {
       "text": "ELECCIONES 2027",
-      "weight": 19,
+      "weight": 20,
       "category": "conversacion"
     },
     {
