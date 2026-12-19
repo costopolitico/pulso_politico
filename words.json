@@ -1,6 +1,6 @@
 {
-  "updatedAt": "18/12/2026 - 00:30",
-  "articlesAnalyzed": 866,
+  "updatedAt": "19/12/2026 - 00:26",
+  "articlesAnalyzed": 865,
   "words": [
     {
       "text": "MELELLA",
@@ -9,7 +9,7 @@
     },
     {
       "text": "VUOTO",
-      "weight": 40,
+      "weight": 41,
       "category": "otros"
     },
     {
@@ -18,19 +18,14 @@
       "category": "destacado"
     },
     {
-      "text": "INDUSTRIA FUEGUINA",
-      "weight": 33,
-      "category": "destacado"
-    },
-    {
       "text": "GOBIERNO DE TIERRA DEL FUEGO",
-      "weight": 32,
+      "weight": 33,
       "category": "contexto"
     },
     {
-      "text": "MILEI",
+      "text": "INDUSTRIA FUEGUINA",
       "weight": 32,
-      "category": "otros"
+      "category": "destacado"
     },
     {
       "text": "MALVINAS",
@@ -38,13 +33,18 @@
       "category": "contexto"
     },
     {
-      "text": "PUERTO DE USHUAIA",
+      "text": "MILEI",
       "weight": 30,
+      "category": "otros"
+    },
+    {
+      "text": "PUERTO DE USHUAIA",
+      "weight": 27,
       "category": "contexto"
     },
     {
       "text": "ELECCIONES 2027",
-      "weight": 20,
+      "weight": 19,
       "category": "conversacion"
     },
     {
@@ -54,7 +54,7 @@
     },
     {
       "text": "LEGISLATURA FUEGUINA",
-      "weight": 15,
+      "weight": 16,
       "category": "contexto"
     },
     {
@@ -63,14 +63,14 @@
       "category": "otros"
     },
     {
-      "text": "RODRÍGUEZ",
-      "weight": 15,
-      "category": "otros"
-    },
-    {
       "text": "CRISIS INDUSTRIAL",
       "weight": 15,
       "category": "destacado"
+    },
+    {
+      "text": "LEGISLATURA PROVINCIAL",
+      "weight": 15,
+      "category": "contexto"
     }
   ]
 }
