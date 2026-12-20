@@ -1,6 +1,6 @@
 {
-  "updatedAt": "19/12/2026 - 00:26",
-  "articlesAnalyzed": 865,
+  "updatedAt": "20/12/2026 - 00:25",
+  "articlesAnalyzed": 851,
   "words": [
     {
       "text": "MELELLA",
@@ -9,33 +9,33 @@
     },
     {
       "text": "VUOTO",
-      "weight": 41,
+      "weight": 42,
       "category": "otros"
     },
     {
       "text": "REFORMA CONSTITUCIONAL",
-      "weight": 36,
+      "weight": 37,
       "category": "destacado"
     },
     {
       "text": "GOBIERNO DE TIERRA DEL FUEGO",
-      "weight": 33,
+      "weight": 36,
       "category": "contexto"
     },
     {
       "text": "INDUSTRIA FUEGUINA",
-      "weight": 32,
+      "weight": 33,
       "category": "destacado"
     },
     {
-      "text": "MALVINAS",
-      "weight": 30,
-      "category": "contexto"
+      "text": "MILEI",
+      "weight": 31,
+      "category": "otros"
     },
     {
-      "text": "MILEI",
-      "weight": 30,
-      "category": "otros"
+      "text": "MALVINAS",
+      "weight": 29,
+      "category": "contexto"
     },
     {
       "text": "PUERTO DE USHUAIA",
@@ -49,6 +49,11 @@
     },
     {
       "text": "LECHMAN",
+      "weight": 17,
+      "category": "otros"
+    },
+    {
+      "text": "LA LIBERTAD AVANZA",
       "weight": 16,
       "category": "otros"
     },
@@ -56,11 +61,6 @@
       "text": "LEGISLATURA FUEGUINA",
       "weight": 16,
       "category": "contexto"
-    },
-    {
-      "text": "LA LIBERTAD AVANZA",
-      "weight": 15,
-      "category": "otros"
     },
     {
       "text": "CRISIS INDUSTRIAL",
