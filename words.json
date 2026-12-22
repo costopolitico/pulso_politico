@@ -1,6 +1,6 @@
 {
-  "updatedAt": "20/12/2026 - 00:25",
-  "articlesAnalyzed": 851,
+  "updatedAt": "22/12/2026 - 00:37",
+  "articlesAnalyzed": 554,
   "words": [
     {
       "text": "MELELLA",
@@ -9,68 +9,68 @@
     },
     {
       "text": "VUOTO",
-      "weight": 42,
+      "weight": 52,
       "category": "otros"
     },
     {
       "text": "REFORMA CONSTITUCIONAL",
-      "weight": 37,
+      "weight": 45,
       "category": "destacado"
     },
     {
       "text": "GOBIERNO DE TIERRA DEL FUEGO",
-      "weight": 36,
+      "weight": 42,
       "category": "contexto"
     },
     {
       "text": "INDUSTRIA FUEGUINA",
-      "weight": 33,
+      "weight": 41,
       "category": "destacado"
     },
     {
       "text": "MILEI",
-      "weight": 31,
+      "weight": 32,
       "category": "otros"
     },
     {
-      "text": "MALVINAS",
-      "weight": 29,
+      "text": "PUERTO DE USHUAIA",
+      "weight": 30,
       "category": "contexto"
     },
     {
-      "text": "PUERTO DE USHUAIA",
-      "weight": 27,
+      "text": "MALVINAS",
+      "weight": 24,
       "category": "contexto"
     },
     {
       "text": "ELECCIONES 2027",
-      "weight": 19,
+      "weight": 23,
       "category": "conversacion"
     },
     {
       "text": "LECHMAN",
+      "weight": 19,
+      "category": "otros"
+    },
+    {
+      "text": "GOBIERNO PROVINCIAL",
       "weight": 17,
-      "category": "otros"
-    },
-    {
-      "text": "LA LIBERTAD AVANZA",
-      "weight": 16,
-      "category": "otros"
-    },
-    {
-      "text": "LEGISLATURA FUEGUINA",
-      "weight": 16,
-      "category": "contexto"
+      "category": "conversacion"
     },
     {
       "text": "CRISIS INDUSTRIAL",
-      "weight": 15,
+      "weight": 16,
       "category": "destacado"
     },
     {
-      "text": "LEGISLATURA PROVINCIAL",
+      "text": "LA LIBERTAD AVANZA",
       "weight": 15,
-      "category": "contexto"
+      "category": "otros"
+    },
+    {
+      "text": "BERTONE",
+      "weight": 15,
+      "category": "otros"
     }
   ]
 }
