@@ -1,5 +1,5 @@
 {
-  "updatedAt": "24/12/2026 - 00:37",
+  "updatedAt": "25/12/2026 - 00:37",
   "articlesAnalyzed": 855,
   "words": [
     {
@@ -14,57 +14,57 @@
     },
     {
       "text": "REFORMA CONSTITUCIONAL",
-      "weight": 40,
-      "category": "destacado"
-    },
-    {
-      "text": "INDUSTRIA FUEGUINA",
-      "weight": 37,
+      "weight": 43,
       "category": "destacado"
     },
     {
       "text": "GOBIERNO DE TIERRA DEL FUEGO",
-      "weight": 35,
+      "weight": 38,
       "category": "contexto"
     },
     {
+      "text": "INDUSTRIA FUEGUINA",
+      "weight": 34,
+      "category": "destacado"
+    },
+    {
       "text": "MILEI",
-      "weight": 31,
+      "weight": 34,
       "category": "otros"
     },
     {
-      "text": "PUERTO DE USHUAIA",
+      "text": "MALVINAS",
       "weight": 27,
       "category": "contexto"
     },
     {
-      "text": "MALVINAS",
+      "text": "PUERTO DE USHUAIA",
       "weight": 26,
       "category": "contexto"
     },
     {
       "text": "ELECCIONES 2027",
-      "weight": 21,
+      "weight": 20,
       "category": "conversacion"
     },
     {
-      "text": "LECHMAN",
-      "weight": 19,
-      "category": "otros"
-    },
-    {
       "text": "LEGISLATURA FUEGUINA",
-      "weight": 19,
+      "weight": 18,
       "category": "contexto"
     },
     {
       "text": "GOBIERNO PROVINCIAL",
-      "weight": 19,
+      "weight": 18,
       "category": "conversacion"
     },
     {
+      "text": "LECHMAN",
+      "weight": 18,
+      "category": "otros"
+    },
+    {
       "text": "LA LIBERTAD AVANZA",
-      "weight": 17,
+      "weight": 15,
       "category": "otros"
     },
     {
