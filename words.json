@@ -1,6 +1,6 @@
 {
-  "updatedAt": "26/12/2026 - 00:29",
-  "articlesAnalyzed": 853,
+  "updatedAt": "27/12/2026 - 00:35",
+  "articlesAnalyzed": 858,
   "words": [
     {
       "text": "MELELLA",
@@ -9,32 +9,32 @@
     },
     {
       "text": "VUOTO",
-      "weight": 44,
+      "weight": 43,
       "category": "otros"
     },
     {
       "text": "REFORMA CONSTITUCIONAL",
-      "weight": 40,
+      "weight": 39,
       "category": "destacado"
     },
     {
       "text": "GOBIERNO DE TIERRA DEL FUEGO",
-      "weight": 36,
+      "weight": 35,
       "category": "contexto"
     },
     {
       "text": "INDUSTRIA FUEGUINA",
-      "weight": 34,
+      "weight": 33,
       "category": "destacado"
     },
     {
       "text": "MILEI",
-      "weight": 30,
+      "weight": 32,
       "category": "otros"
     },
     {
       "text": "MALVINAS",
-      "weight": 29,
+      "weight": 30,
       "category": "contexto"
     },
     {
@@ -48,23 +48,23 @@
       "category": "conversacion"
     },
     {
-      "text": "LECHMAN",
-      "weight": 18,
-      "category": "otros"
-    },
-    {
       "text": "LA LIBERTAD AVANZA",
       "weight": 18,
       "category": "otros"
     },
     {
       "text": "LEGISLATURA FUEGUINA",
-      "weight": 18,
+      "weight": 17,
       "category": "contexto"
     },
     {
+      "text": "LECHMAN",
+      "weight": 17,
+      "category": "otros"
+    },
+    {
       "text": "GOBIERNO PROVINCIAL",
-      "weight": 18,
+      "weight": 17,
       "category": "conversacion"
     },
     {
