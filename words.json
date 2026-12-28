@@ -1,6 +1,6 @@
 {
-  "updatedAt": "27/12/2026 - 00:35",
-  "articlesAnalyzed": 858,
+  "updatedAt": "28/12/2026 - 00:43",
+  "articlesAnalyzed": 860,
   "words": [
     {
       "text": "MELELLA",
@@ -9,7 +9,7 @@
     },
     {
       "text": "VUOTO",
-      "weight": 43,
+      "weight": 44,
       "category": "otros"
     },
     {
@@ -19,38 +19,33 @@
     },
     {
       "text": "GOBIERNO DE TIERRA DEL FUEGO",
-      "weight": 35,
+      "weight": 33,
       "category": "contexto"
     },
     {
       "text": "INDUSTRIA FUEGUINA",
-      "weight": 33,
+      "weight": 31,
       "category": "destacado"
     },
     {
-      "text": "MILEI",
-      "weight": 32,
-      "category": "otros"
-    },
-    {
-      "text": "MALVINAS",
+      "text": "PUERTO DE USHUAIA",
       "weight": 30,
       "category": "contexto"
     },
     {
-      "text": "PUERTO DE USHUAIA",
+      "text": "MILEI",
+      "weight": 29,
+      "category": "otros"
+    },
+    {
+      "text": "MALVINAS",
       "weight": 29,
       "category": "contexto"
     },
     {
       "text": "ELECCIONES 2027",
-      "weight": 19,
+      "weight": 20,
       "category": "conversacion"
-    },
-    {
-      "text": "LA LIBERTAD AVANZA",
-      "weight": 18,
-      "category": "otros"
     },
     {
       "text": "LEGISLATURA FUEGUINA",
@@ -63,8 +58,13 @@
       "category": "otros"
     },
     {
+      "text": "LA LIBERTAD AVANZA",
+      "weight": 16,
+      "category": "otros"
+    },
+    {
       "text": "GOBIERNO PROVINCIAL",
-      "weight": 17,
+      "weight": 16,
       "category": "conversacion"
     },
     {
